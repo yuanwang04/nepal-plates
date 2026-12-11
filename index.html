@@ -4,16 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <title>Nepal Car Plate Visualizer</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <title>Car Plate Visualizer — Nepal, Egypt, Iran, Bangladesh &amp; Myanmar</title>
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <main class="container">
+    <!-- Country Selector Tabs -->
+    <nav class="country-tabs" role="tablist" aria-label="Select Country">
+      <button type="button" class="country-tab active" data-country="nepal" role="tab" aria-selected="true" id="tab-nepal">
+        <span class="tab-flag" aria-hidden="true">🇳🇵</span>
+        <span>Nepal</span>
+      </button>
+      <button type="button" class="country-tab" data-country="egypt" role="tab" aria-selected="false" id="tab-egypt">
+        <span class="tab-flag" aria-hidden="true">🇪🇬</span>
+        <span>Egypt</span>
+      </button>
+      <button type="button" class="country-tab" data-country="iran" role="tab" aria-selected="false" id="tab-iran">
+        <span class="tab-flag" aria-hidden="true">🇮🇷</span>
+        <span>Iran</span>
+      </button>
+      <button type="button" class="country-tab" data-country="bangladesh" role="tab" aria-selected="false" id="tab-bangladesh">
+        <span class="tab-flag" aria-hidden="true">🇧🇩</span>
+        <span>Bangladesh</span>
+      </button>
+      <button type="button" class="country-tab" data-country="myanmar" role="tab" aria-selected="false" id="tab-myanmar">
+        <span class="tab-flag" aria-hidden="true">🇲🇲</span>
+        <span>Myanmar</span>
+      </button>
+    </nav>
+
     <!-- Section 1: Title, Description & Input Box -->
     <section class="section-card hero-section" aria-label="Enter Plate Number">
       <div class="hero-header">
-        <h1>Nepal Car Plate Visualizer</h1>
-        <p class="hero-subtitle">Having trouble finding your ride in Nepal? Enter your car plate below and see what it looks like.</p>
+        <h1 id="hero-title">Nepal Car Plate Visualizer</h1>
+        <p id="hero-subtitle" class="hero-subtitle">Having trouble finding your ride in Nepal? Enter your car plate below and see what it looks like.</p>
       </div>
 
       <div class="input-box-wrap">
@@ -32,25 +56,14 @@
       </div>
       <p id="input-error" class="input-error hidden" role="alert"></p>
 
-      <div class="type-switch" role="radiogroup" aria-label="Plate Type">
-        <button type="button" class="switch-btn active" data-type="auto" role="radio" aria-checked="true">
-          Auto
-        </button>
-        <button type="button" class="switch-btn" data-type="private" role="radio" aria-checked="false">
-          <span class="dot dot-private"></span>Private
-        </button>
-        <button type="button" class="switch-btn" data-type="commercial" role="radio" aria-checked="false">
-          <span class="dot dot-commercial"></span>Commercial / Taxi
-        </button>
-        <button type="button" class="switch-btn" data-type="tourist" role="radio" aria-checked="false">
-          <span class="dot dot-tourist"></span>Tourist
-        </button>
+      <div id="type-switch" class="type-switch" role="radiogroup" aria-label="Plate Type">
+        <!-- Populated dynamically per country -->
       </div>
     </section>
 
-    <!-- Section 2: Last 4 Digits in Nepal Language -->
-    <section class="section-card digits-section" aria-label="Last 4 digits in Nepali">
-      <span class="section-label">Last 4 Digits in Nepali</span>
+    <!-- Section 2: Key Digits in Local Script -->
+    <section class="section-card digits-section" aria-label="Key digits in local script">
+      <span id="digits-section-label" class="section-label">Last 4 Digits in Nepali</span>
       <div id="last-digits-display" class="last-digits-display" aria-live="polite">१२३४</div>
       <p id="last-digits-caption" class="image-caption">1234 → १२३४</p>
     </section>
@@ -76,61 +89,12 @@
         <div id="tokens-container" class="tokens-grid"></div>
       </div>
 
-      <div class="details-block">
-        <h2>How Nepal Plates Are Formed</h2>
-        <p class="details-text">
-          Traditional Nepal plates follow the <strong>Zone + Lot # + Category + 4 Digits</strong> format (e.g. <code>BA 2 CHA 1234</code> → <strong>बा २ च १२३४</strong>).
-        </p>
-
-        <h3>Nepali Numerals (0–9)</h3>
-        <div id="ref-numerals-grid" class="numerals-row"></div>
-
-        <h3>Vehicle Category &amp; Plate Color</h3>
-        <div class="table-wrap">
-          <table class="simple-table">
-            <thead>
-              <tr>
-                <th>Type (Color)</th>
-                <th>Car / Van (Light)</th>
-                <th>Bike / Scooter</th>
-                <th>Bus / Truck (Heavy)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="badge badge-private">Private (Red)</span></td>
-                <td><strong>च</strong> (CHA / CA)</td>
-                <td><strong>प</strong> (PA)</td>
-                <td><strong>क</strong> (KA)</td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-commercial">Commercial / Taxi (Black)</span></td>
-                <td><strong>ज</strong> (JA)</td>
-                <td><strong>फ</strong> (PHA / FA)</td>
-                <td><strong>ख</strong> (KHA)</td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-tourist">Tourist (Green)</span></td>
-                <td><strong>य</strong> (YA)</td>
-                <td><strong>य</strong> (YA)</td>
-                <td><strong>य</strong> (YA)</td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-gov">Government (White/Red)</span></td>
-                <td><strong>झ</strong> (JHA)</td>
-                <td><strong>ब</strong> (BA)</td>
-                <td><strong>ग</strong> (GA)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Zone Codes (First Character)</h3>
-        <div id="ref-zones-grid" class="zones-grid"></div>
+      <div id="country-guide-container" class="details-block">
+        <!-- Populated dynamically per country -->
       </div>
     </section>
   </main>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

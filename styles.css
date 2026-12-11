@@ -8,8 +8,19 @@
   --crimson: #dc143c;
 
   --deva-font: "ITF Devanagari", "Kohinoor Devanagari", "Noto Sans Devanagari", "Mukta", "Mangal", "Arial Unicode MS", sans-serif;
+  --arabic-font: "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Tahoma", "Segoe UI", "Arial", sans-serif;
+  --persian-font: "Geeza Pro", "SF Arabic", "Noto Naskh Arabic", "Tahoma", "Segoe UI", "Arial", sans-serif;
+  --bengali-font: "Kohinoor Bangla", "Bangla Sangam MN", "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif;
+  --myanmar-font: "Myanmar Sangam MN", "Myanmar MN", "Noto Sans Myanmar", "Padauk", "Myanmar Text", sans-serif;
+  --script-font: var(--deva-font);
   --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
+
+body[data-country="nepal"] { --script-font: var(--deva-font); }
+body[data-country="egypt"] { --script-font: var(--arabic-font); }
+body[data-country="iran"] { --script-font: var(--persian-font); }
+body[data-country="bangladesh"] { --script-font: var(--bengali-font); }
+body[data-country="myanmar"] { --script-font: var(--myanmar-font); }
 
 * {
   box-sizing: border-box;
@@ -32,11 +43,60 @@ body {
 .container {
   max-width: 680px;
   margin: 0 auto;
-  padding: 2.25rem 1rem 4rem;
+  padding: 1.5rem 1rem 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.25rem;
+}
+
+/* Country Selector Tabs */
+.country-tabs {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--card-bg);
+  padding: 0.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+}
+
+.country-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--ui-font);
+  font-size: 0.86rem;
+  font-weight: 700;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  flex: 1 1 auto;
+  min-width: 96px;
+}
+
+.country-tab:hover {
+  background: #f1f5f9;
+  color: var(--text-main);
+}
+
+.country-tab.active {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+}
+
+.tab-flag {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .hidden {
@@ -211,6 +271,50 @@ body {
   background: #16a34a;
 }
 
+.dot-egypt-private {
+  background: #38bdf8;
+}
+
+.dot-egypt-taxi {
+  background: #f97316;
+}
+
+.dot-egypt-tourist {
+  background: #d6c3a5;
+  border: 1px solid #9ca3af;
+}
+
+.dot-egypt-commercial {
+  background: #dc2626;
+}
+
+.dot-white {
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+}
+
+.dot-yellow {
+  background: #facc15;
+  border: 1px solid #ca8a04;
+}
+
+.dot-red {
+  background: #dc2626;
+}
+
+.dot-bd-green {
+  background: #22a559;
+}
+
+.dot-mm-blue {
+  background: #1d4ed8;
+}
+
+.dot-mm-black {
+  background: #111827;
+  border: 1px solid #9ca3af;
+}
+
 /* Section 2: Last 4 Digits in Nepal Language (Not in a plate) */
 .digits-section {
   padding: 1.4rem 1.25rem;
@@ -218,13 +322,21 @@ body {
 }
 
 .last-digits-display {
-  font-family: var(--deva-font);
-  font-size: clamp(3.75rem, 15vw, 5rem);
-  font-weight: 500;
-  line-height: 0.95;
+  font-family: var(--script-font);
+  font-size: clamp(3.3rem, 13.5vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--text-main);
   margin: 0.25rem 0 0.35rem;
   text-align: center;
+  letter-spacing: 0.03em;
+}
+
+body[data-country="nepal"] .last-digits-display {
+  font-size: clamp(3.75rem, 15vw, 5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: 0;
 }
 
 /* Section 3: Plates (Wikipedia-style tight plate graphics) */
@@ -337,6 +449,417 @@ body {
   color: #ffffff;
 }
 
+/* ==========================================
+   EGYPT PLATE STYLES
+   ========================================== */
+.plate-egypt {
+  background: #ffffff;
+  color: #0f172a;
+  border: 2.5px solid #1e293b;
+  border-radius: 12px;
+  min-width: min(360px, 100%);
+  align-items: stretch;
+}
+
+.plate-egypt-square {
+  min-width: min(260px, 100%);
+}
+
+.egypt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 6px 18px;
+  border-bottom: 2px solid #1e293b;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.egypt-header-en {
+  font-family: var(--ui-font);
+  font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+  letter-spacing: 0.14em;
+}
+
+.egypt-header-ar {
+  font-family: var(--arabic-font);
+  font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+  line-height: 1.1;
+}
+
+.egypt-theme-private .egypt-header {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.egypt-theme-taxi .egypt-header {
+  background: #f97316;
+  color: #0f172a;
+}
+
+.egypt-theme-tourist .egypt-header {
+  background: #d6c3a5;
+  color: #0f172a;
+}
+
+.egypt-theme-commercial .egypt-header {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.egypt-theme-government .egypt-header {
+  background: #94a3b8;
+  color: #0f172a;
+}
+
+.egypt-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px 12px;
+  gap: 16px;
+  direction: ltr;
+}
+
+.egypt-digits {
+  font-family: var(--arabic-font);
+  font-size: clamp(2.4rem, 11vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.egypt-divider {
+  width: 2px;
+  align-self: stretch;
+  min-height: 2.8rem;
+  background: #cbd5e1;
+}
+
+.egypt-letters {
+  font-family: var(--arabic-font);
+  font-size: clamp(2.1rem, 9.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  direction: rtl;
+  white-space: nowrap;
+  display: inline-flex;
+  flex-direction: row;
+  gap: 0.35em;
+}
+
+.egypt-letter-char {
+  display: inline-block;
+}
+
+.egypt-square-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px 12px;
+  gap: 4px;
+}
+
+.egypt-square-body .egypt-letters {
+  font-size: clamp(1.9rem, 8.5vw, 2.75rem);
+}
+
+.egypt-square-body .egypt-digits {
+  font-size: clamp(2.6rem, 11.5vw, 3.8rem);
+}
+
+/* ==========================================
+   IRAN PLATE STYLES
+   ========================================== */
+.plate-iran {
+  flex-direction: row;
+  align-items: stretch;
+  border: 2.5px solid #0f172a;
+  border-radius: 10px;
+  direction: ltr;
+  min-width: min(380px, 100%);
+}
+
+.iran-theme-private {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.iran-theme-taxi,
+.iran-theme-commercial {
+  background: #facc15;
+  color: #0f172a;
+}
+
+.iran-theme-government {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.iran-theme-police {
+  background: #14532d;
+  color: #ffffff;
+}
+
+.iran-strip {
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 34px;
+}
+
+.iran-flag {
+  width: 20px;
+  height: 12px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.iran-flag-green { flex: 1; background: #239f40; }
+.iran-flag-white { flex: 1; background: #ffffff; }
+.iran-flag-red { flex: 1; background: #da0000; }
+
+.iran-strip-text {
+  font-family: var(--ui-font);
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: 0.04em;
+  white-space: pre-line;
+}
+
+.iran-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 2.5vw, 0.9rem);
+  padding: 8px 16px;
+  font-family: var(--persian-font);
+  font-weight: 700;
+  direction: ltr;
+  flex: 1;
+}
+
+.iran-num {
+  font-size: clamp(2.1rem, 9.5vw, 3.25rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.iran-letter {
+  font-size: clamp(2.05rem, 9vw, 3.15rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.iran-province {
+  border-left: 2px solid currentColor;
+  padding: 5px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+}
+
+.iran-province-label {
+  font-family: var(--persian-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.iran-taxi-tag {
+  font-family: var(--ui-font);
+  font-size: 0.55rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+
+.iran-province-num {
+  font-family: var(--persian-font);
+  font-size: clamp(1.85rem, 8vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.plate-iran-2line {
+  min-width: min(230px, 100%);
+}
+
+.iran-2line-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px 10px;
+  gap: 2px;
+  flex: 1;
+}
+
+.iran-2line-top {
+  font-family: var(--persian-font);
+  font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.iran-2line-bottom {
+  font-family: var(--persian-font);
+  font-size: clamp(2.5rem, 11vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* ==========================================
+   BANGLADESH PLATE STYLES (BRTA)
+   ========================================== */
+.plate-bangladesh {
+  border-radius: 12px;
+  padding: 5px;
+  min-width: min(300px, 100%);
+}
+
+.bd-theme-private {
+  background: #ffffff;
+  color: #111827;
+  border: 1.5px solid #cbd5e1;
+}
+
+.bd-theme-commercial {
+  background: #22a559;
+  color: #111827;
+  border: 1.5px solid #15803d;
+}
+
+.bd-inner-frame {
+  width: 100%;
+  border: 3px solid #111827;
+  border-radius: 8px;
+  padding: 8px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.bd-line-top {
+  font-family: var(--bengali-font);
+  font-size: clamp(1.65rem, 7.2vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.bd-line-bottom {
+  font-family: var(--bengali-font);
+  font-size: clamp(2.45rem, 11vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.bd-line-single {
+  font-family: var(--bengali-font);
+  font-size: clamp(1.55rem, 6.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.bd-line-long {
+  font-size: clamp(1.25rem, 5.2vw, 1.8rem);
+}
+
+/* ==========================================
+   MYANMAR PLATE STYLES
+   ========================================== */
+.plate-myanmar {
+  border-radius: 12px;
+  padding: 5px;
+  min-width: min(290px, 100%);
+}
+
+.mm-theme-commercial {
+  background: #cc1d24;
+  color: #ffffff;
+}
+
+.mm-theme-private {
+  background: #111827;
+  color: #ffffff;
+}
+
+.mm-theme-tourist {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.mm-theme-religious {
+  background: #facc15;
+  color: #111827;
+}
+
+.mm-inner-frame {
+  width: 100%;
+  border: 2.5px solid currentColor;
+  border-radius: 8px;
+  padding: 8px 22px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.mm-line-top {
+  font-family: var(--myanmar-font);
+  font-size: clamp(1.45rem, 6.5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.mm-line-bottom {
+  font-family: var(--myanmar-font);
+  font-size: clamp(2.4rem, 11vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mm-line-single {
+  font-family: var(--myanmar-font);
+  font-size: clamp(1.75rem, 7.8vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.mm-line-long {
+  font-size: clamp(1.3rem, 5.5vw, 1.9rem);
+}
+
 .image-caption {
   font-size: 0.88rem;
   font-weight: 600;
@@ -432,7 +955,7 @@ body {
 }
 
 .token-deva {
-  font-family: var(--deva-font);
+  font-family: var(--script-font);
   font-size: 1.65rem;
   font-weight: 800;
   color: var(--accent);
@@ -467,7 +990,7 @@ body {
 
 .num-deva {
   display: block;
-  font-family: var(--deva-font);
+  font-family: var(--script-font);
   font-size: 1.35rem;
   font-weight: 800;
   color: var(--accent);
@@ -531,6 +1054,47 @@ body {
   border: 1px solid #c41e1e;
 }
 
+.badge-sky {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.badge-orange {
+  background: #f97316;
+  color: #ffffff;
+}
+
+.badge-beige {
+  background: #d6c3a5;
+  color: #0f172a;
+}
+
+.badge-gray {
+  background: #94a3b8;
+  color: #0f172a;
+}
+
+.badge-white {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+}
+
+.badge-yellow {
+  background: #facc15;
+  color: #0f172a;
+}
+
+.badge-bd-green {
+  background: #22a559;
+  color: #0f172a;
+}
+
+.badge-blue {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
 .zones-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
@@ -549,8 +1113,18 @@ body {
 }
 
 .zone-deva {
-  font-family: var(--deva-font);
+  font-family: var(--script-font);
   font-size: 1.25rem;
   font-weight: 800;
   color: #c41e1e;
+}
+
+.details-note {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  background: #f8fafc;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
 }
